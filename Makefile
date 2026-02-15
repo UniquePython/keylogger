@@ -12,14 +12,14 @@ BIN_DIR := bin
 LIB_DIR := lib
 
 # Executable name
-TARGET := my_program
+TARGET := keylogger
 
 # Automatically detect source and object files
 SRCS := $(wildcard $(SRC_DIR)/*.c)
 OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 
 # Automatically detect static libraries
-LIBS := $(wildcard $(LIB_DIR)/*.a)
+LIBS := $(wildcard $(LIB_DIR)/*.a) -levdev
 
 # Convert lib paths to linker flags
 LIBFLAGS := $(patsubst $(LIB_DIR)/lib%.a,-l%,$(LIBS))
